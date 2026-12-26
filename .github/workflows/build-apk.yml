@@ -22,7 +22,9 @@ jobs:
         with:
           gradle-version: "8.9"
 
-      # Tự tìm thư mục project, dù nằm ở gốc repo hay trong thư mục AITraLoi
+      - name: Giải nén mã nguồn
+        run: unzip -q -o "$(ls AITraLoi*.zip | sort -V | tail -n 1)"
+
       - name: Build
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
